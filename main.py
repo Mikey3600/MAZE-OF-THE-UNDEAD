@@ -39,6 +39,10 @@ class GameApp:
             except Exception:
                 pass
         pygame.init()
+        if sys.platform == "emscripten":
+            from game.web_fonts import install
+
+            install()
 
         init_w, init_h = self._compute_initial_window_size()
         self.fullscreen: bool = False
