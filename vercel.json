@@ -1,6 +1,6 @@
 {
   "framework": null,
   "installCommand": "python3.12 -m venv .venv && .venv/bin/pip install pygbag",
-  "buildCommand": "mkdir -p maze && cp -r main.py game maze/ && .venv/bin/python -m pygbag --build maze",
+  "buildCommand": "mkdir -p maze && cp -r main.py game maze/ && .venv/bin/python -m pygbag --width 1440 --height 900 --build maze",
   "outputDirectory": "maze/build/web"
 }

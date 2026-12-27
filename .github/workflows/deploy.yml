@@ -27,7 +27,7 @@ jobs:
         run: |
           mkdir -p maze
           cp -r main.py game maze/
-          python -m pygbag --build maze
+          python -m pygbag --width 1440 --height 900 --build maze
       - uses: actions/upload-pages-artifact@v3
         with:
           path: maze/build/web

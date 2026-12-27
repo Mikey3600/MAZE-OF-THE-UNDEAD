@@ -87,6 +87,13 @@ class GameApp:
     @staticmethod
     def _compute_initial_window_size() -> Tuple[int, int]:
         """Use crisp 1:1 1440x900 when it fits desktop; shrink proportionally on smaller screens."""
+        if sys.platform == "emscripten":
+            import platform  # pygbag exposes the browser page here
+
+            platform.window.canvas.style.imageRendering = "auto"
+            if platform.window.innerHeight > platform.window.innerWidth:
+                return (MOBILE_WIDTH, MOBILE_HEIGHT)
+            return (SCREEN_WIDTH, SCREEN_HEIGHT)
         if os.environ.get("SDL_VIDEODRIVER") == "dummy":
             return (SCREEN_WIDTH, SCREEN_HEIGHT)
         try:
@@ -198,7 +205,7 @@ class GameApp:
             if event.type == pygame.QUIT:
                 self.running = False
                 return
-            if event.type == pygame.VIDEORESIZE and not self.fullscreen:
+            if event.type == pygame.VIDEORESIZE and not self.fullscreen and sys.platform != "emscripten":
                 new_w = max(360, event.w)
                 new_h = max(540, event.h)
                 self._windowed_size = (new_w, new_h)
